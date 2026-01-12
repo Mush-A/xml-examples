@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:unique name="studentIDUnique">
+        <xs:selector xpath="student"/>
+        <xs:field xpath="@studentID"/>
+    </xs:unique>
+
+    <xs:unique name="emailUnique">
+        <xs:selector xpath="student"/>
+        <xs:field xpath="email"/>
+    </xs:unique>
+
+    <xs:element name="studentList">
+        <xs:complexType>
+         <xs:sequence>
+
+            <xs:element name="student" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="fullName" type="xs:string" />
+                        <xs:element name="grade" type="xs:integer" />
+                        <xs:element name="email" type="xs:string" />
+                        <xs:element name="DOB" type="xs:date" />
+
+                        <xs:choice minOccurs="0">
+                            <xs:element name="location" type="xs:string" />
+
+                            <xs:sequence>
+                                <xs:element name="city" type="xs:string" />
+                                <xs:element name="country" type="xs:string" />
+                            </xs:sequence>
+                        </xs:choice>
+                    </xs:sequence>
+
+                    <xs:attribute name="studentID" type="xs:string" use="required" />
+                </xs:complexType>
+            </xs:element>
+
+         </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

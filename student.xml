@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xml-stylesheet type="text/xsl" href="student-stylesheet.xml"?>
+
+<studentList>
+    <student studentID="1001">
+        <fullName> Alice Johnson </fullName>
+        <grade>10</grade>
+        <email>alice@gmail.com</email>
+        <DOB>2005-05-15</DOB>
+        <location>New York</location>
+    </student>
+
+    <student studentID="1002">
+        <fullName> Bob Smith </fullName>
+        <grade>11</grade>   
+        <email>bob@gmail.com</email>
+        <DOB>2004-08-22</DOB>
+        <city>Los Angeles</city>
+        <country>USA</country>
+    </student>
+
+    <student studentID="1003">
+        <fullName> Jane Botne </fullName>
+        <grade>13</grade>   
+        <email>jane@gmail.com</email>
+        <DOB>2002-08-22</DOB>
+    </student>
+</studentList>

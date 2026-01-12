@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0">
+
+    <xsl:template match="/">
+
+        <html>
+
+            <body>
+                 
+                <center>
+                    <h2>
+                        This is the student DB
+                    </h2>
+                </center>
+
+                <center>
+                    <table border="1">
+                        <tr bgcolor="#9acd32">
+                            <th>Student ID</th>
+                            <th>Full Name</th>
+                            <th>Grade</th>
+                            <th>Email</th>
+                            <th>Date of Birth</th>
+                            <th>Location / City, Country</th>
+                        </tr>
+
+                        <xsl:for-each select="studentList/student">
+                            <tr>
+                                <td><xsl:value-of select="@studentID" /></td>
+                                <td><xsl:value-of select="fullName" /></td>
+                                <td><xsl:value-of select="grade" /></td>
+                                <td><xsl:value-of select="email" /></td>
+                                <td><xsl:value-of select="DOB" /></td>
+                                <td>
+                                    <xsl:choose>
+                                        <xsl:when test="location">
+                                            <xsl:value-of select="location" />
+                                        </xsl:when>
+                                        <xsl:when test="city and country">
+                                            <xsl:value-of select="concat(city, ', ', country)" />
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            N/A
+                                        </xsl:otherwise>
+                                    </xsl:choose>
+                                </td>
+                            </tr>
+                        </xsl:for-each>
+
+                    </table>
+                </center>
+            
+            </body>
+
+        </html>
+
+    </xsl:template>
+
+</xsl:stylesheet>
